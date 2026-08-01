@@ -322,6 +322,13 @@
       <div class="field">
         <div class="toggle-row">
           <div>
+            <div class="t-label">Give the imposter a clue</div>
+            <div class="t-hint">They'll also see the first letter of the word</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="clueToggle"><span class="track"></span><span class="knob"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
             <div class="t-label">Two imposters</div>
             <div class="t-hint">Chaos mode — needs 5 or more players</div>
           </div>
@@ -535,6 +542,7 @@ $("countChips").addEventListener("click", e=>{
 
 $("startBtn").addEventListener("click", ()=>{
   S.category = catSel.value;
+  S.clue = $("clueToggle").checked;
   S.two = $("twoToggle").checked && S.count >= 5;
   startRound();
 });
@@ -582,7 +590,9 @@ $("openFileBtn").addEventListener("click", ()=>{
     shown.innerHTML =
       '<div class="cat-badge">' + S.wordCat + '</div>' +
       '<div class="imposter-stamp">IMPOSTER</div>' +
-      '<div class="role-note">Everyone else knows the word — <strong>you don\'t!</strong> It\'s something from the category above. Listen and pretend you know it.</div>';
+      '<div class="role-note">Everyone else knows the word — <strong>you don\'t!</strong> It\'s something from the category above. Listen and pretend you know it.' +
+      (S.clue ? '<br><br>Clue: the word starts with <strong>&ldquo;' + S.word.charAt(0).toUpperCase() + '&rdquo;</strong>' : '') +
+      '</div>';
   } else {
     shown.innerHTML =
       '<div class="cat-badge">' + S.wordCat + '</div>' +
